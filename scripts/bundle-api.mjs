@@ -18,19 +18,13 @@ await build({
   target: 'node20',
   format: 'cjs',
   outfile,
-  // These are native modules or packages that must stay external on Vercel.
-  // @libsql/client ships pre-built WASM — do not try to bundle it.
+  // Only keep packages that ship native binaries or WASM external.
+  // Everything else (express, cors, bcryptjs, jsonwebtoken, multer, zod)
+  // gets inlined so the Vercel function needs zero extra node_modules.
   external: [
-    '@libsql/client',
-    '@aws-sdk/client-s3',
-    'bcryptjs',
-    'jsonwebtoken',
-    'multer',
-    'express',
-    'cors',
-    'zod',
+    '@libsql/client',      // ships pre-built WASM — must stay external
+    '@aws-sdk/client-s3',  // large SDK, optional — stays external
   ],
-  // Silence the "node_modules" warning — we intentionally bundle some deps.
   logLevel: 'info',
 });
 

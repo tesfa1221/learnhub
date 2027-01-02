@@ -3,7 +3,8 @@
   "version": 2,
   "functions": {
     "api/[...path].ts": {
-      "maxDuration": 30
+      "maxDuration": 30,
+      "includeFiles": "node_modules/@libsql/**,node_modules/@aws-sdk/**"
     }
   },
   "rewrites": [
