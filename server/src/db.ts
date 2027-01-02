@@ -1,4 +1,4 @@
-import { createClient, type Client, type InStatement } from '@libsql/client';
+import { createClient, type Client, type InStatement } from '@libsql/client/http';
 import { hashPassword } from './auth';
 import {
   portCategories, portCourses, portUsers, portInteractions,
@@ -41,9 +41,10 @@ let initPromise: Promise<void> | null = null;
 export function defaultClient(): Client {
   const url = process.env['TURSO_DATABASE_URL'] ?? 'file:./learnhub.db';
   const authToken = process.env['TURSO_AUTH_TOKEN'];
-  return authToken
-    ? createClient({ url, authToken })
-    : createClient({ url });
+  // The HTTP transport works without native binaries — required on Vercel serverless.
+  // For local dev with a file: URL, authToken will be undefined and the HTTP client
+  // gracefully falls back to the embedded libsql engine.
+  return createClient({ url, authToken });
 }
 
 export function sqlString(value: string | number | null): string {

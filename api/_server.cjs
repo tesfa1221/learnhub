@@ -94705,7 +94705,7 @@ function date4(params) {
 }
 
 // server/src/db.ts
-var import_client = require("@libsql/client");
+var import_http = require("@libsql/client/http");
 
 // node_modules/bcryptjs/index.js
 var import_crypto = __toESM(require("crypto"), 1);
@@ -96990,7 +96990,7 @@ var initPromise = null;
 function defaultClient() {
   const url2 = process.env["TURSO_DATABASE_URL"] ?? "file:./learnhub.db";
   const authToken = process.env["TURSO_AUTH_TOKEN"];
-  return authToken ? (0, import_client.createClient)({ url: url2, authToken }) : (0, import_client.createClient)({ url: url2 });
+  return (0, import_http.createClient)({ url: url2, authToken });
 }
 function sqlString(value) {
   if (value === null) return "NULL";
