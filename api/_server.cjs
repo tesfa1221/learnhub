@@ -57459,6 +57459,13 @@ var require_constants = __commonJS({
   }
 });
 
+// node_modules/bufferutil/index.js
+var require_bufferutil = __commonJS({
+  "node_modules/bufferutil/index.js"(exports2, module2) {
+    module2.exports = {};
+  }
+});
+
 // node_modules/ws/lib/buffer-util.js
 var require_buffer_util = __commonJS({
   "node_modules/ws/lib/buffer-util.js"(exports2, module2) {
@@ -57554,7 +57561,7 @@ var require_buffer_util = __commonJS({
       };
     } else if (!process.env.WS_NO_BUFFER_UTIL) {
       try {
-        const bufferUtil = require("bufferutil");
+        const bufferUtil = require_bufferutil();
         module2.exports.mask = function(source, mask, output2, offset, length) {
           if (length < 48) _mask(source, mask, output2, offset, length);
           else bufferUtil.mask(source, mask, output2, offset, length);
@@ -58007,6 +58014,13 @@ var require_permessage_deflate = __commonJS({
   }
 });
 
+// node_modules/utf-8-validate/index.js
+var require_utf_8_validate = __commonJS({
+  "node_modules/utf-8-validate/index.js"(exports2, module2) {
+    module2.exports = {};
+  }
+});
+
 // node_modules/ws/lib/validation.js
 var require_validation = __commonJS({
   "node_modules/ws/lib/validation.js"(exports2, module2) {
@@ -58198,7 +58212,7 @@ var require_validation = __commonJS({
       };
     } else if (!process.env.WS_NO_UTF_8_VALIDATE) {
       try {
-        const isValidUTF8 = require("utf-8-validate");
+        const isValidUTF8 = require_utf_8_validate();
         module2.exports.isValidUTF8 = function(buf) {
           return buf.length < 32 ? _isValidUTF8(buf) : isValidUTF8(buf);
         };

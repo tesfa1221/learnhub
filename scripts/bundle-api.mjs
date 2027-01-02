@@ -6,8 +6,20 @@
  * Run via: npm run build:api
  */
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+
+// Stub optional native ws performance modules so esbuild bundles them as empty
+// objects. ws works fine without them — they're just C++ speed-ups.
+// This prevents FUNCTION_INVOCATION_FAILED on Vercel where .node files don't exist.
+for (const name of ['bufferutil', 'utf-8-validate']) {
+  mkdirSync(`node_modules/${name}`, { recursive: true });
+  writeFileSync(`node_modules/${name}/index.js`, 'module.exports = {};');
+  writeFileSync(
+    `node_modules/${name}/package.json`,
+    JSON.stringify({ name, version: '0.0.0-stub', main: 'index.js' }),
+  );
+}
 
 const outfile = 'api/_server.cjs';
 
@@ -18,12 +30,11 @@ await build({
   target: 'node20',
   format: 'cjs',
   outfile,
-  // Only keep truly native packages external (they have .node binaries).
-  // @libsql/client/http and all its dependencies are pure JS — bundle them in.
-  // @aws-sdk is large and optional — keep external since uploads are optional.
   external: [
+    // Large optional SDK — uploads work only when S3 env vars are set.
     '@aws-sdk/client-s3',
   ],
+  // Silence the missing optional native module warnings from ws
   logLevel: 'info',
 });
 
