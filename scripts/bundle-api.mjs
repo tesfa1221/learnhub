@@ -18,12 +18,11 @@ await build({
   target: 'node20',
   format: 'cjs',
   outfile,
-  // Only keep packages that ship native binaries or WASM external.
-  // Everything else (express, cors, bcryptjs, jsonwebtoken, multer, zod)
-  // gets inlined so the Vercel function needs zero extra node_modules.
+  // Only keep truly native packages external (they have .node binaries).
+  // @libsql/client/http and all its dependencies are pure JS — bundle them in.
+  // @aws-sdk is large and optional — keep external since uploads are optional.
   external: [
-    '@libsql/client',      // ships pre-built WASM — must stay external
-    '@aws-sdk/client-s3',  // large SDK, optional — stays external
+    '@aws-sdk/client-s3',
   ],
   logLevel: 'info',
 });

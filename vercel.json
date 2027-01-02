@@ -3,8 +3,7 @@
   "version": 2,
   "functions": {
     "api/[...path].ts": {
-      "maxDuration": 30,
-      "includeFiles": "node_modules/@libsql/**,node_modules/@aws-sdk/client-s3/**,node_modules/@smithy/**,node_modules/@aws-crypto/**"
+      "maxDuration": 30
     }
   },
   "rewrites": [
