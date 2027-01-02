@@ -98453,8 +98453,24 @@ uploadsRouter.post("/", requireAuth, upload.single("file"), async (req, res, nex
 // server/src/health.ts
 var import_express14 = __toESM(require_express2(), 1);
 var healthRouter = (0, import_express14.Router)();
-healthRouter.get("/", (_req, res) => {
-  res.json({ ok: true });
+healthRouter.get("/", async (_req, res) => {
+  try {
+    const cl = await db();
+    await cl.execute("SELECT 1");
+    res.json({
+      ok: true,
+      db: "connected",
+      turso: process.env["TURSO_DATABASE_URL"] ? "configured" : "missing"
+    });
+  } catch (error62) {
+    const msg = error62 instanceof Error ? error62.message : String(error62);
+    res.status(503).json({
+      ok: false,
+      error: msg,
+      turso: process.env["TURSO_DATABASE_URL"] ? "configured" : "missing \u2014 set TURSO_DATABASE_URL",
+      jwt: process.env["JWT_SECRET"] ? "configured" : "missing \u2014 set JWT_SECRET"
+    });
+  }
 });
 
 // server/src/index.ts
